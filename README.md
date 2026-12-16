@@ -1,40 +1,30 @@
-# Portfolio site — Mohamed Samir
+# Portfolio
 
-One static page, no build step, no dependencies, no external fonts or scripts. Open `index.html`
-in a browser and it works, offline too.
+Static single page portfolio for Mohamed Samir, web application security.
+No build step, no framework, no trackers. Open `index.html` and it runs.
 
 ## Files
 
-- `index.html` — the whole site: markup, styles and an inline SVG favicon in one file
-- `Mohamed-Samir-CV.pdf` — the CV the "CV" and "Download CV" buttons link to
-- `cv.html` — the print source of that PDF. Not linked from the site; keep it for editing.
+- `index.html` the page.
+- `style.css` all styling. Design tokens live at the top in `:root`.
+- `app.js` scroll reveals, sticky header, mobile menu, certificate viewer.
+- `og.jpg` 1200x630 link preview for WhatsApp, LinkedIn, Slack.
+- `img/portrait.jpg` hero portrait.
+- `img/portswigger.webp` the academy dashboard shown in Practice.
+- `img/certs/*.webp` the certificates, grouped by issuer on the page.
+- `fonts/` Instrument Sans and JetBrains Mono, self hosted, latin subset.
+- `Mohamed-Samir-CV.pdf` the CV the buttons download.
+- `cv.html` plain HTML CV, kept for printing.
 
-All links inside `index.html` are relative (`Mohamed-Samir-CV.pdf`), so the site works from a
-subfolder such as a GitHub Pages project page.
+## Editing
 
-## How it is published
+Copy is in `index.html`; colours and spacing are the custom properties at the
+top of `style.css`. To add a certificate, copy a `.tile` button, change the
+`data-src`, `data-title`, `data-issuer` and `data-date` attributes, and add an
+image under `img/certs/`. Add `data-ar` as well if the Arabic version should
+open from the same tile.
 
-GitHub Pages, straight from this repository: **Settings → Pages**, source **Deploy from a branch**,
-branch **main**, folder **/ (root)**. A push to `main` republishes within about a minute.
+## Publishing
 
-- Site: https://mohamedsamir504.github.io/portfolio/
-- CV: https://mohamedsamir504.github.io/portfolio/Mohamed-Samir-CV.pdf
-
-A custom domain can be added later under Settings → Pages → Custom domain; nothing in the files
-needs to change.
-
-## Editing the content
-
-Everything lives in `index.html`, section by section: hero, experience (`id="experience"`),
-how I work (`id="method"`), skills (`id="skills"`), practice (`id="practice"`),
-background (`id="background"`), contact (`id="contact"`).
-
-## Re-exporting the CV
-
-```
-google-chrome --headless=new --no-pdf-header-footer \
-  --print-to-pdf=Mohamed-Samir-CV.pdf cv.html
-```
-
-The CV is two A4 pages: page one carries the security work and practice, page two the skills,
-training and education. Check with `pdfinfo Mohamed-Samir-CV.pdf`.
+GitHub Pages, deploy from `main`, folder `/ (root)`.
+Live at https://mohamedsamir504.github.io/portfolio/
